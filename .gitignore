@@ -1,0 +1,15 @@
+# Dependencias
+node_modules/
+
+# Claves y variables de entorno (NUNCA subir la API key)
+.env
+backend/.env
+
+# Compilados y caché de Angular
+frontend/dist/
+frontend/.angular/
+dist/
+
+# Otros
+.DS_Store
+*.log
