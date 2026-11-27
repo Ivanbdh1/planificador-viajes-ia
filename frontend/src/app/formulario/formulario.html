@@ -1,0 +1,108 @@
+<form #formulario="ngForm" (ngSubmit)="enviarFormulario(formulario)" novalidate class="formulario">
+  <h2>Cuéntanos tu viaje</h2>
+
+  <!-- Destino -->
+  <div class="campo">
+    <label for="destino">Destino</label>
+    <input
+      id="destino"
+      name="destino"
+      type="text"
+      placeholder="Ej: Lisboa"
+      [(ngModel)]="destino"
+      #destinoCtrl="ngModel"
+      required
+      maxlength="60"
+    />
+    @if ((destinoCtrl.touched || intentoEnvio) && destinoIncorrecto()) {
+      <p class="error-campo">Escribe un destino de entre 2 y 60 caracteres.</p>
+    }
+  </div>
+
+  <!-- Días y viajeros en la misma fila -->
+  <div class="fila">
+    <div class="campo">
+      <label for="dias">Días</label>
+      <input
+        id="dias"
+        name="dias"
+        type="number"
+        [(ngModel)]="dias"
+        #diasCtrl="ngModel"
+        required
+        min="1"
+        max="10"
+        pattern="^[0-9]+$"
+      />
+      @if ((diasCtrl.touched || intentoEnvio) && diasCtrl.invalid) {
+        <p class="error-campo">Entre 1 y 10 días (número entero).</p>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="viajeros">Viajeros</label>
+      <input
+        id="viajeros"
+        name="viajeros"
+        type="number"
+        [(ngModel)]="viajeros"
+        #viajerosCtrl="ngModel"
+        required
+        min="1"
+        max="10"
+        pattern="^[0-9]+$"
+      />
+      @if ((viajerosCtrl.touched || intentoEnvio) && viajerosCtrl.invalid) {
+        <p class="error-campo">Entre 1 y 10 viajeros (número entero).</p>
+      }
+    </div>
+  </div>
+
+  <!-- Presupuesto -->
+  <div class="campo">
+    <label for="presupuesto">Presupuesto total del grupo (€)</label>
+    <input
+      id="presupuesto"
+      name="presupuesto"
+      type="number"
+      placeholder="Ej: 600"
+      [(ngModel)]="presupuesto"
+      #presupuestoCtrl="ngModel"
+      required
+      min="50"
+      max="20000"
+    />
+    @if ((presupuestoCtrl.touched || intentoEnvio) && presupuestoCtrl.invalid) {
+      <p class="error-campo">Escribe un presupuesto entre 50 y 20.000 euros.</p>
+    }
+  </div>
+
+  <!-- Intereses (casillas) -->
+  <fieldset class="campo intereses">
+    <legend>Intereses (elige al menos uno)</legend>
+    <div class="opciones">
+      @for (interes of opcionesIntereses; track interes) {
+        <label class="opcion" [class.marcada]="interesesElegidos.includes(interes)">
+          <input
+            type="checkbox"
+            [checked]="interesesElegidos.includes(interes)"
+            (change)="alternarInteres(interes, $any($event.target).checked)"
+          />
+          {{ interes }}
+        </label>
+      }
+    </div>
+    @if (intentoEnvio && interesesElegidos.length === 0) {
+      <p class="error-campo">Marca al menos un interés.</p>
+    }
+  </fieldset>
+
+  <!-- El botón se desactiva mientras se genera la respuesta -->
+  <button type="submit" [disabled]="cargando()">
+    @if (cargando()) {
+      Generando…
+    } @else {
+      Planificar mi viaje
+    }
+  </button>
+</form>
