@@ -47,7 +47,7 @@ planificador-viajes-ia/
 │       ├── resultado/       ← componente que muestra el itinerario
 │       ├── services/viaje.ts← servicio con HttpClient
 │       └── models/          ← interfaces (DatosViaje, Itinerario…)
-└── docs/                    ← ficha de propuesta y capturas
+└── docs/                    ← ficha de propuesta, capturas y presentación (.pptx)
 ```
 
 ## Instalación y arranque
@@ -106,7 +106,7 @@ con {viajeros} personas y un presupuesto de {presupuesto} euros. Les interesa: {
 ```
 
 Problemas: devolvía un texto largo en Markdown (imposible de mostrar en tarjetas o tablas),
-a veces se pasaba del presupuesto y no controlaba el número de actividades.
+sin una estructura fija y sin ningún control sobre el número de actividades ni sobre destinos inventados.
 
 ### Versión 2 (final)
 
