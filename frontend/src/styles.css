@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales: colores (variables) y tipografía */
+:root {
+  --azul: #0b3c5d;
+  --turquesa: #1ba8a0;
+  --naranja: #ff8a3d;
+  --texto: #1d2b36;
+  --gris: #5b6b78;
+  --borde: #e3e9ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--texto);
+  background: #f1f6f9;
+}
