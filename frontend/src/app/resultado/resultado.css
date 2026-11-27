@@ -1,0 +1,140 @@
+.resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+h2,
+h3 {
+  margin: 0;
+}
+
+/* Resumen */
+.resumen {
+  background: linear-gradient(135deg, var(--azul), var(--turquesa));
+  color: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.resumen p {
+  margin: 0.5rem 0 0;
+  line-height: 1.55;
+}
+
+/* Tarjeta de cada día */
+.dia {
+  background: white;
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: 0 4px 20px rgba(11, 60, 93, 0.1);
+  border-left: 6px solid var(--naranja);
+}
+
+.dia header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.dia h3 {
+  color: var(--azul);
+  font-size: 1.15rem;
+}
+
+.numero {
+  background: var(--naranja);
+  color: white;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.dia ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dia li {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: 0.8rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--borde);
+  align-items: start;
+}
+
+.momento {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--turquesa);
+}
+
+.detalle p {
+  margin: 0.2rem 0 0;
+  color: var(--gris);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.coste {
+  font-weight: 700;
+  color: var(--azul);
+  white-space: nowrap;
+}
+
+/* Presupuesto */
+.presupuesto,
+.consejos {
+  background: white;
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: 0 4px 20px rgba(11, 60, 93, 0.1);
+}
+
+.presupuesto h3,
+.consejos h3 {
+  color: var(--azul);
+  margin-bottom: 0.8rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 0.6rem 0.3rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+.total td {
+  border-bottom: none;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--naranja);
+}
+
+/* Consejos */
+.consejos ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .dia li {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}

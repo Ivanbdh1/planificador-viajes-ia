@@ -1,0 +1,69 @@
+<section class="resultado">
+  <!-- Resumen del viaje -->
+  <div class="resumen">
+    <h2>Tu itinerario</h2>
+    <p>{{ itinerario().resumen }}</p>
+  </div>
+
+  <!-- Una tarjeta por cada día -->
+  @for (dia of itinerario().dias; track dia.numero) {
+    <article class="dia">
+      <header>
+        <span class="numero">Día {{ dia.numero }}</span>
+        <h3>{{ dia.titulo }}</h3>
+      </header>
+
+      <ul>
+        @for (actividad of dia.actividades; track actividad.nombre) {
+          <li>
+            <span class="momento">{{ iconoMomento(actividad.momento) }} {{ actividad.momento }}</span>
+            <div class="detalle">
+              <strong>{{ actividad.nombre }}</strong>
+              <p>{{ actividad.descripcion }}</p>
+            </div>
+            <span class="coste">{{ actividad.coste }} €</span>
+          </li>
+        }
+      </ul>
+    </article>
+  }
+
+  <!-- Tabla del presupuesto -->
+  <div class="presupuesto">
+    <h3>Presupuesto aproximado</h3>
+    <table>
+      <tbody>
+        <tr>
+          <td>🏨 Alojamiento</td>
+          <td>{{ itinerario().presupuesto.alojamiento }} €</td>
+        </tr>
+        <tr>
+          <td>🍽️ Comida</td>
+          <td>{{ itinerario().presupuesto.comida }} €</td>
+        </tr>
+        <tr>
+          <td>🚇 Transporte</td>
+          <td>{{ itinerario().presupuesto.transporte }} €</td>
+        </tr>
+        <tr>
+          <td>🎟️ Actividades</td>
+          <td>{{ itinerario().presupuesto.actividades }} €</td>
+        </tr>
+        <tr class="total">
+          <td>Total</td>
+          <td>{{ itinerario().presupuesto.total }} €</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Consejos prácticos -->
+  <div class="consejos">
+    <h3>💡 Consejos</h3>
+    <ul>
+      @for (consejo of itinerario().consejos; track consejo) {
+        <li>{{ consejo }}</li>
+      }
+    </ul>
+  </div>
+</section>
